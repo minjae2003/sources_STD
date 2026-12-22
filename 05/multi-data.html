@@ -13,12 +13,44 @@
   <h1>여러 데이터 나열하기</h1>
   <form action="">  
 
-
     <!-- 예제. 드롭다운 목록 만들기 -->
+    <!--
+      <select> 태그:
+        - 사용자가 여러 옵션 중 하나를 선택할 수 있도록 만드는 드롭다운 목록(셀렉트 박스).
+        - 회원가입 시 '국가 선택', '연령대 선택', '상품 옵션 선택' 등에 사용.
+
+      <option> 태그:
+        - <select> 안에 들어가는 실제 선택 항목.
+        - 여러 개의 <option>이 모여 하나의 드롭다운 메뉴를 이룸.
+
+      기본 문법:
+        <select>
+          <option>옵션1</option>
+          <option>옵션2</option>
+        </select>
+    -->
  
     <label for="prod1">상품 선택</label>
-
-
+    <!--
+      <select id="prod1">
+        - 드롭다운 메뉴의 시작.
+        - id="prod1" 으로 고유 이름을 지정해서 <label>과 연결.
+    -->
+    <select id="prod1">
+      <!--
+        <option value="special_3" selected>
+          - value: 사용자가 선택한 옵션이 서버로 전송될 때 실제로 전달되는 값.
+          - 선택된 옵션을 구분할 때 서버에서 사용.
+          - 여기서는 'special_3'이라는 값이 선택됨.
+          - selected: 기본 선택값을 지정. 페이지가 처음 로드되면 이 옵션이 선택됨.
+        -->
+      <option value="special_3" selected>선물용 3kg</option>
+      
+      <!-- 선택할 수 있는 나머지 옵션 항목들-->
+      <option value="special_5">선물용 5kg</option>
+      <option value="family_3">가정용 3kg</option>
+      <option value="family_5">가정용 5kg</option>
+    </select>
 
     <hr>  
 
@@ -26,7 +58,11 @@
 
 
     <label for="prod2">포장 여부 </label>
-
+    <input type="text" id="prod2" list="pack">
+      <datalist id="pack">
+        <option value="package">선물포장</option>
+        <option value="no_package">선물포장 안함</option>
+      </datalist>
 
       
   </form>
